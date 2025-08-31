@@ -1,0 +1,1174 @@
+<!-- Revolutionary Real-Time Dashboard -->
+<div class="realtime-dashboard">
+    <!-- Main Dashboard Grid -->
+    <div class="realtime-grid">
+        <!-- Hero Section with Main KPI -->
+        <div class="hero-section">
+            <div class="main-kpi-card">
+                <div class="kpi-bg-animation"></div>
+                <div class="kpi-content">
+                    <div class="kpi-header">
+                        <div class="kpi-icon-wrapper">
+                            <div class="rotating-data-ring">
+                                <i data-feather="activity" class="main-kpi-icon"></i>
+                            </div>
+                        </div>
+                        <div class="kpi-status">
+                            <div class="status-dot live"></div>
+                            <span class="status-text">LIVE</span>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="kpi-cumulative">
+                        <span class="value-main">87,540</span>
+                        <span class="value-decimal">.2</span>
+                    </div>
+                    <div class="kpi-label">Real-Time Environmental Index</div>
+                    <div class="kpi-trend">
+                        <div class="trend-indicator positive">
+                            <i data-feather="trending-up" class="trend-icon"></i>
+                            <span class="trend-text">+2.4% from yesterday</span>
+                        </div>
+                        <div class="last-updated">Updated just now</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary KPI Cards -->
+            <div class="secondary-kpis">
+                <div class="kpi-card high-card" id="kpi-high">
+                    <div class="card-glow high-glow"></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-icon high-icon">
+                                <i data-feather="arrow-up" class="w-4 h-4"></i>
+                            </div>
+                            <span class="card-badge peak-badge">PEAK</span>
+                        </div>
+                        <div class="card-value">1,598.7</div>
+                        <div class="card-label">All-Time High</div>
+                        <div class="card-sparkline" id="high-sparkline">
+                            <div class="sparkline-bar" style="height: 60%"></div>
+                            <div class="sparkline-bar" style="height: 80%"></div>
+                            <div class="sparkline-bar" style="height: 100%"></div>
+                            <div class="sparkline-bar" style="height: 70%"></div>
+                            <div class="sparkline-bar" style="height: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card low-card" id="kpi-low">
+                    <div class="card-glow low-glow"></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-icon low-icon">
+                                <i data-feather="arrow-down" class="w-4 h-4"></i>
+                            </div>
+                            <span class="card-badge min-badge">MIN</span>
+                        </div>
+                        <div class="card-value">12.3</div>
+                        <div class="card-label">All-Time Low</div>
+                        <div class="card-sparkline" id="low-sparkline">
+                            <div class="sparkline-bar" style="height: 30%"></div>
+                            <div class="sparkline-bar" style="height: 20%"></div>
+                            <div class="sparkline-bar" style="height: 10%"></div>
+                            <div class="sparkline-bar" style="height: 25%"></div>
+                            <div class="sparkline-bar" style="height: 35%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Health Card -->
+                <div class="kpi-card health-card">
+                    <div class="card-glow health-glow"></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-icon health-icon">
+                                <i data-feather="cpu" class="w-4 h-4"></i>
+                            </div>
+                            <span class="card-badge health-badge">OPTIMAL</span>
+                        </div>
+                        <div class="card-value">98.7%</div>
+                        <div class="card-label">System Health</div>
+                        <div class="health-indicators">
+                            <div class="health-dot active"></div>
+                            <div class="health-dot active"></div>
+                            <div class="health-dot active"></div>
+                            <div class="health-dot active"></div>
+                            <div class="health-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visualization Section -->
+        <div class="viz-section">
+            <!-- Main Trend Chart -->
+            <div class="chart-container main-chart">
+                <div class="chart-header">
+                    <div class="chart-title-group">
+                        <h3 class="chart-title">Environmental Data Trend</h3>
+                        <p class="chart-subtitle">Real-time monitoring over the last 24 hours</p>
+                    </div>
+                    <div class="chart-controls">
+                        <div class="time-range-selector">
+                            <button class="range-btn active" data-range="24h">24H</button>
+                            <button class="range-btn" data-range="7d">7D</button>
+                            <button class="range-btn" data-range="30d">30D</button>
+                        </div>
+                        <button class="chart-action-btn">
+                            <i data-feather="maximize-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="cumulativeTrendChart"></canvas>
+                    <div class="chart-overlay">
+                        <div class="data-points-indicator">
+                            <span class="points-count">288</span>
+                            <span class="points-label">data points</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Range Analysis Chart -->
+            <div class="chart-container range-chart">
+                <div class="chart-header-simple">
+                    <h4 class="chart-title-small">High/Low Range Analysis</h4>
+                    <div class="range-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Volatility</span>
+                            <span class="stat-value">±8.2%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-wrapper-small">
+                    <canvas id="rangeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Data Stream Section -->
+        <div class="stream-section">
+            <div class="stream-header">
+                <div class="stream-title-group">
+                    <h3 class="stream-title">Live Data Stream</h3>
+                    <div class="stream-status">
+                        <div class="stream-indicator">
+                            <div class="stream-dot"></div>
+                            <span class="stream-text">Streaming</span>
+                        </div>
+                        <div class="stream-rate">
+                            <span class="rate-value">2.1k</span>
+                            <span class="rate-unit">pts/min</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stream-controls">
+                    <button class="stream-control-btn active" title="Auto-refresh">
+                        <i data-feather="refresh-cw" class="w-4 h-4"></i>
+                    </button>
+                    <button class="stream-control-btn" title="Filter">
+                        <i data-feather="filter" class="w-4 h-4"></i>
+                    </button>
+                    <button class="stream-control-btn" title="Export">
+                        <i data-feather="download" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="stream-content">
+                <div class="stream-feed" id="live-feed">
+                    <!-- Live feed items will be populated by JavaScript -->
+                </div>
+
+                <!-- Data Sources Panel -->
+                <div class="data-sources">
+                    <div class="sources-header">
+                        <h4 class="sources-title">Data Sources</h4>
+                    </div>
+                    <div class="sources-list">
+                        <div class="source-item">
+                            <div class="source-indicator api"></div>
+                            <div class="source-info">
+                                <span class="source-name">API Feed</span>
+                                <span class="source-status">Connected</span>
+                            </div>
+                            <div class="source-count">4.2k</div>
+                        </div>
+                        <div class="source-item">
+                            <div class="source-indicator manual"></div>
+                            <div class="source-info">
+                                <span class="source-name">Manual Entry</span>
+                                <span class="source-status">Active</span>
+                            </div>
+                            <div class="source-count">0.8k</div>
+                        </div>
+                        <div class="source-item">
+                            <div class="source-indicator sensor"></div>
+                            <div class="source-info">
+                                <span class="source-name">IoT Sensors</span>
+                                <span class="source-status">Online</span>
+                            </div>
+                            <div class="source-count">15.3k</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Analytics Panel -->
+    <div class="floating-analytics">
+        <button class="analytics-toggle" id="analytics-toggle">
+            <i data-feather="bar-chart-2" class="w-5 h-5"></i>
+            <span class="toggle-label">Analytics</span>
+        </button>
+        
+        <div class="analytics-panel" id="analytics-panel">
+            <div class="panel-header">
+                <h4 class="panel-title">Quick Analytics</h4>
+                <button class="panel-close">
+                    <i data-feather="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="panel-content">
+                <div class="analytics-metric">
+                    <div class="metric-header">
+                        <span class="metric-name">Avg. Growth</span>
+                        <span class="metric-period">24h</span>
+                    </div>
+                    <div class="metric-value-analytics">+2.4%</div>
+                </div>
+                <div class="analytics-metric">
+                    <div class="metric-header">
+                        <span class="metric-name">Peak Time</span>
+                        <span class="metric-period">Today</span>
+                    </div>
+                    <div class="metric-value-analytics">14:32</div>
+                </div>
+                <div class="analytics-metric">
+                    <div class="metric-header">
+                        <span class="metric-name">Efficiency</span>
+                        <span class="metric-period">Current</span>
+                    </div>
+                    <div class="metric-value-analytics">94.7%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Styling for Real-Time Dashboard -->
+<style>
+.realtime-dashboard {
+    min-height: calc(100vh - 140px);
+    position: relative;
+    background: transparent;
+    padding: 0;
+}
+
+.realtime-grid {
+    display: grid;
+    grid-template-columns: 400px 1fr 420px;
+    gap: 24px;
+    padding: 0;
+    min-height: calc(100vh - 140px);
+}
+
+/* Hero Section Styles */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.main-kpi-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.main-kpi-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border-color: rgba(0, 209, 178, 0.4);
+}
+
+.kpi-bg-animation {
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, rgba(0, 209, 178, 0.08), rgba(0, 162, 122, 0.08), rgba(0, 209, 178, 0.08));
+    animation: rotate 25s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.kpi-content {
+    position: relative;
+    z-index: 2;
+}
+
+.kpi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.rotating-data-ring {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary-accent), var(--color-secondary-accent-1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: pulseData 3s ease-in-out infinite;
+    box-shadow: 0 0 25px rgba(0, 209, 178, 0.4);
+}
+
+@keyframes pulseData {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 25px rgba(0, 209, 178, 0.4);
+    }
+    50% { 
+        transform: scale(1.05);
+        box-shadow: 0 0 35px rgba(0, 209, 178, 0.6);
+    }
+}
+
+.rotating-data-ring::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--color-primary-accent), var(--color-secondary-accent-1), var(--color-primary-accent));
+    animation: rotate 8s linear infinite;
+    z-index: -1;
+}
+
+.main-kpi-icon {
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+.kpi-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-primary-accent);
+    letter-spacing: 1px;
+}
+
+.status-dot.live {
+    width: 8px;
+    height: 8px;
+    background: var(--color-primary-accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+    box-shadow: 0 0 12px rgba(0, 209, 178, 0.6);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+.kpi-value {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.value-main {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--color-primary-text);
+    line-height: 1;
+}
+
+.value-decimal {
+    font-size: 28px;
+    opacity: 0.7;
+}
+
+.kpi-label {
+    text-align: center;
+    font-size: 16px;
+    color: var(--color-primary-text);
+    opacity: 0.8;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.kpi-trend {
+    text-align: center;
+}
+
+.trend-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary-accent);
+    margin-bottom: 8px;
+}
+
+.trend-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.last-updated {
+    font-size: 12px;
+    color: var(--color-primary-text);
+    opacity: 0.5;
+}
+
+/* Secondary KPIs Styles */
+.secondary-kpis {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.kpi-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.kpi-card.high-card { animation-delay: 0.2s; }
+.kpi-card.low-card { animation-delay: 0.4s; }
+.kpi-card.health-card { animation-delay: 0.6s; }
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(0, 209, 178, 0.3);
+}
+
+.card-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 20px 20px 0 0;
+}
+
+.high-glow { background: linear-gradient(90deg, #ef4444, #dc2626); }
+.low-glow { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+.health-glow { background: linear-gradient(90deg, #10b981, #059669); }
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.high-icon { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.low-icon { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.health-icon { background: linear-gradient(135deg, #10b981, #059669); }
+
+.card-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.peak-badge { background: #ef4444; }
+.min-badge { background: #3b82f6; }
+.health-badge { background: #10b981; }
+
+.card-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-primary-text);
+    margin-bottom: 8px;
+}
+
+.card-label {
+    font-size: 14px;
+    color: var(--color-primary-text);
+    opacity: 0.7;
+    margin-bottom: 12px;
+}
+
+.card-sparkline {
+    display: flex;
+    align-items: end;
+    gap: 3px;
+    height: 24px;
+}
+
+.sparkline-bar {
+    flex: 1;
+    background: var(--color-primary-accent);
+    border-radius: 2px;
+    opacity: 0.7;
+    animation: sparklineGrow 2s ease-out;
+}
+
+@keyframes sparklineGrow {
+    from { height: 0; }
+}
+
+.health-indicators {
+    display: flex;
+    gap: 6px;
+}
+
+.health-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.3);
+    transition: all 0.3s ease;
+}
+
+.health-dot.active {
+    background: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+/* Visualization Section Styles */
+.viz-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.chart-container {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 24px;
+    padding: 32px;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.chart-container:hover {
+    border-color: rgba(0, 209, 178, 0.3);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.chart-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-primary-text);
+    margin-bottom: 4px;
+}
+
+.chart-subtitle {
+    font-size: 14px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+}
+
+.chart-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.time-range-selector {
+    display: flex;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.range-btn {
+    padding: 8px 16px;
+    border: none;
+    background: none;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+}
+
+.range-btn.active {
+    background: var(--color-primary-accent);
+    color: white;
+    opacity: 1;
+    box-shadow: 0 4px 12px rgba(0, 209, 178, 0.3);
+}
+
+.chart-action-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--color-primary-text);
+}
+
+.chart-action-btn:hover {
+    background: var(--color-primary-accent);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 320px;
+}
+
+.chart-overlay {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--color-primary-text);
+}
+
+.points-count {
+    font-weight: 700;
+    color: var(--color-primary-accent);
+}
+
+.range-chart {
+    animation-delay: 0.4s;
+}
+
+.chart-header-simple {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.chart-title-small {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-primary-text);
+}
+
+.range-stats {
+    display: flex;
+    gap: 16px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+}
+
+.stat-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary-accent);
+}
+
+.chart-wrapper-small {
+    height: 160px;
+    position: relative;
+}
+
+/* Stream Section Styles */
+.stream-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stream-header {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 24px;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.stream-title-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.stream-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-primary-text);
+}
+
+.stream-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.stream-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-primary-accent);
+}
+
+.stream-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--color-primary-accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.stream-rate {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+}
+
+.rate-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-primary-text);
+}
+
+.rate-unit {
+    font-size: 11px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+}
+
+.stream-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.stream-control-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--color-primary-text);
+}
+
+.stream-control-btn:hover,
+.stream-control-btn.active {
+    background: var(--color-primary-accent);
+    color: white;
+}
+
+.stream-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stream-feed {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+    animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.data-sources {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 20px;
+    animation: fadeInUp 0.8s ease-out 0.7s both;
+}
+
+.sources-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-primary-text);
+    margin-bottom: 16px;
+}
+
+.sources-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.source-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.source-item:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: translateX(2px);
+}
+
+.source-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.source-indicator.api { background: var(--color-primary-accent); }
+.source-indicator.manual { background: #f59e0b; }
+.source-indicator.sensor { background: #8b5cf6; }
+
+.source-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.source-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary-text);
+}
+
+.source-status {
+    font-size: 11px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+}
+
+.source-count {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-primary-text);
+}
+
+/* Floating Analytics Panel */
+.floating-analytics {
+    position: fixed;
+    bottom: 100px;
+    right: 32px;
+    z-index: 1000;
+}
+
+.analytics-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--color-primary-accent), var(--color-secondary-accent-1));
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0, 209, 178, 0.3);
+    animation: bounceIn 1s ease-out 1s both;
+}
+
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.3) translateY(20px); }
+    50% { opacity: 1; transform: scale(1.05) translateY(-5px); }
+    70% { transform: scale(0.9) translateY(0px); }
+    100% { opacity: 1; transform: scale(1) translateY(0px); }
+}
+
+.analytics-toggle:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 209, 178, 0.4);
+}
+
+.analytics-panel {
+    position: absolute;
+    bottom: 60px;
+    right: 0;
+    width: 280px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.analytics-panel.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-primary-text);
+}
+
+.panel-close {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: none;
+    color: var(--color-primary-text);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.panel-close:hover {
+    opacity: 1;
+}
+
+.panel-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.analytics-metric {
+    padding: 12px;
+    background: rgba(0, 209, 178, 0.05);
+    border-radius: 12px;
+    border-left: 3px solid var(--color-primary-accent);
+}
+
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.metric-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary-text);
+}
+
+.metric-period {
+    font-size: 11px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+}
+
+.metric-value-analytics {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-primary-accent);
+}
+
+/* Feed Item Styles (for JavaScript populated content) */
+.feed-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    animation: feedSlideIn 0.5s ease-out;
+}
+
+@keyframes feedSlideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.feed-item:last-child {
+    border-bottom: none;
+}
+
+.feed-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.feed-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.feed-indicator.api { background: var(--color-primary-accent); }
+.feed-indicator.manual { background: #f59e0b; }
+
+.feed-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.feed-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-primary-text);
+}
+
+.feed-source {
+    font-size: 11px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.feed-time {
+    font-size: 11px;
+    color: var(--color-primary-text);
+    opacity: 0.5;
+}
+
+/* Custom Scrollbar */
+.stream-feed::-webkit-scrollbar {
+    width: 6px;
+}
+
+.stream-feed::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 3px;
+}
+
+.stream-feed::-webkit-scrollbar-thumb {
+    background: var(--color-primary-accent);
+    border-radius: 3px;
+}
+
+.stream-feed::-webkit-scrollbar-thumb:hover {
+    background: var(--color-secondary-accent-1);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .realtime-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .hero-section {
+        order: 1;
+    }
+    
+    .viz-section {
+        order: 2;
+    }
+    
+    .stream-section {
+        order: 3;
+    }
+    
+    .floating-analytics {
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .secondary-kpis {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 12px;
+    }
+    
+    .kpi-card {
+        min-width: 200px;
+        padding: 20px;
+    }
+    
+    .analytics-panel {
+        width: 260px;
+        right: -20px;
+    }
+}
+</style>

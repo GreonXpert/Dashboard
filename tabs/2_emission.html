@@ -1,0 +1,1056 @@
+<!-- Emissions Dashboard - Aligned with Sidebar -->
+<div class="emissions-dashboard-container">
+    <!-- Main Dashboard Grid -->
+    <div class="emissions-grid">
+        <!-- Hero Emissions Overview -->
+        <div class="hero-emissions-section">
+            <div class="total-emissions-hero" id="total-emissions-kpi">
+                <div class="hero-bg-animation"></div>
+                <div class="emission-content">
+                    <div class="emission-header">
+                        <div class="emission-icon-wrapper">
+                            <div class="rotating-emission-ring">
+                                <i data-feather="globe" class="hero-emission-icon"></i>
+                            </div>
+                        </div>
+                        <div class="emission-status">
+                            <div class="status-dot monitoring"></div>
+                            <span>MONITORING</span>
+                        </div>
+                    </div>
+                    <div class="emission-value">
+                        <span class="value-main">125,430</span>
+                        <span class="value-unit">tCO₂e</span>
+                    </div>
+                    <div class="emission-label">Total Carbon Emissions</div>
+                    <div class="emission-trend">
+                        <div class="trend-indicator positive">
+                            <i data-feather="arrow-up" class="trend-arrow"></i>
+                            <span>5.2% increase</span>
+                        </div>
+                        <div class="trend-period">vs previous period</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scope Breakdown Cards -->
+            <div class="scope-breakdown">
+                <div class="scope-card scope-1" id="scope1-emissions-kpi">
+                    <div class="scope-glow scope-1-glow"></div>
+                    <div class="scope-content">
+                        <div class="scope-header">
+                            <div class="scope-icon scope-1-icon">
+                                <i data-feather="zap" class="w-5 h-5"></i>
+                            </div>
+                            <div class="scope-info">
+                                <span class="scope-number">01</span>
+                                <span class="scope-label">Direct</span>
+                            </div>
+                        </div>
+                        <div class="scope-value">45,200</div>
+                        <div class="scope-subtitle">Scope 1 Emissions</div>
+                        <div class="scope-percentage">36.1%</div>
+                    </div>
+                </div>
+
+                <div class="scope-card scope-2" id="scope2-emissions-kpi">
+                    <div class="scope-glow scope-2-glow"></div>
+                    <div class="scope-content">
+                        <div class="scope-header">
+                            <div class="scope-icon scope-2-icon">
+                                <i data-feather="flash" class="w-5 h-5"></i>
+                            </div>
+                            <div class="scope-info">
+                                <span class="scope-number">02</span>
+                                <span class="scope-label">Indirect</span>
+                            </div>
+                        </div>
+                        <div class="scope-value">60,100</div>
+                        <div class="scope-subtitle">Scope 2 Emissions</div>
+                        <div class="scope-percentage">47.9%</div>
+                    </div>
+                </div>
+
+                <div class="scope-card scope-3" id="scope3-emissions-kpi">
+                    <div class="scope-glow scope-3-glow"></div>
+                    <div class="scope-content">
+                        <div class="scope-header">
+                            <div class="scope-icon scope-3-icon">
+                                <i data-feather="truck" class="w-5 h-5"></i>
+                            </div>
+                            <div class="scope-info">
+                                <span class="scope-number">03</span>
+                                <span class="scope-label">Value Chain</span>
+                            </div>
+                        </div>
+                        <div class="scope-value">20,130</div>
+                        <div class="scope-subtitle">Scope 3 Emissions</div>
+                        <div class="scope-percentage">16.0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Visualization Section -->
+        <div class="emissions-viz-section">
+            <!-- Emissions Distribution Chart -->
+            <div class="chart-container emissions-distribution">
+                <div class="chart-header">
+                    <div class="chart-title-group">
+                        <h3 class="chart-title">Emissions Distribution Analysis</h3>
+                        <p class="chart-subtitle">Real-time breakdown by source and category</p>
+                    </div>
+                    <div class="chart-controls">
+                        <div class="view-selector">
+                            <button class="view-btn active" data-view="donut">Donut</button>
+                            <button class="view-btn" data-view="bar">Bar</button>
+                            <button class="view-btn" data-view="treemap">Tree</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="emissionsDistributionChart"></canvas>
+                    <div class="chart-center-info">
+                        <div class="center-value">125.4K</div>
+                        <div class="center-label">Total tCO₂e</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trend Analysis -->
+            <div class="trend-analysis-container">
+                <div class="trend-header">
+                    <h4 class="trend-title">Historical Trends</h4>
+                    <div class="trend-controls">
+                        <button class="trend-btn active" data-period="month">Month</button>
+                        <button class="trend-btn" data-period="quarter">Quarter</button>
+                        <button class="trend-btn" data-period="year">Year</button>
+                    </div>
+                </div>
+                <div class="trend-chart-wrapper">
+                    <canvas id="emissionsTrendChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Breakdown & Analytics -->
+        <div class="activity-analytics-section">
+            <div class="analytics-header">
+                <div class="header-title-group">
+                    <h3 class="analytics-title">Emission Sources</h3>
+                    <div class="analytics-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">6</span>
+                            <span class="stat-label">Sources</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">4</span>
+                            <span class="stat-label">Locations</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="scope1">Scope 1</button>
+                    <button class="filter-btn" data-filter="scope2">Scope 2</button>
+                    <button class="filter-btn" data-filter="scope3">Scope 3</button>
+                </div>
+            </div>
+
+            <div class="activities-grid" id="emissions-activities-grid">
+                <!-- Activity cards will be populated by JavaScript -->
+            </div>
+
+            <!-- Geographic Distribution -->
+            <div class="geo-distribution">
+                <div class="geo-header">
+                    <h4 class="geo-title">Geographic Distribution</h4>
+                    <div class="geo-legend">
+                        <div class="legend-item">
+                            <div class="legend-dot high-emission"></div>
+                            <span>High Impact</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot medium-emission"></div>
+                            <span>Medium Impact</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot low-emission"></div>
+                            <span>Low Impact</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="geo-map-container">
+                    <div class="location-cards">
+                        <div class="location-card" data-location="new-york">
+                            <div class="location-header">
+                                <div class="location-icon">
+                                    <i data-feather="map-pin" class="w-4 h-4"></i>
+                                </div>
+                                <div class="location-info">
+                                    <span class="location-name">New York</span>
+                                    <span class="location-impact high">High Impact</span>
+                                </div>
+                            </div>
+                            <div class="location-emissions">
+                                <span class="location-value">23,330</span>
+                                <span class="location-unit">tCO₂e</span>
+                            </div>
+                        </div>
+                        
+                        <div class="location-card" data-location="london">
+                            <div class="location-header">
+                                <div class="location-icon">
+                                    <i data-feather="map-pin" class="w-4 h-4"></i>
+                                </div>
+                                <div class="location-info">
+                                    <span class="location-name">London</span>
+                                    <span class="location-impact medium">Medium Impact</span>
+                                </div>
+                            </div>
+                            <div class="location-emissions">
+                                <span class="location-value">30,000</span>
+                                <span class="location-unit">tCO₂e</span>
+                            </div>
+                        </div>
+                        
+                        <div class="location-card" data-location="global">
+                            <div class="location-header">
+                                <div class="location-icon">
+                                    <i data-feather="globe" class="w-4 h-4"></i>
+                                </div>
+                                <div class="location-info">
+                                    <span class="location-name">Global</span>
+                                    <span class="location-impact high">High Impact</span>
+                                </div>
+                            </div>
+                            <div class="location-emissions">
+                                <span class="location-value">72,100</span>
+                                <span class="location-unit">tCO₂e</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Updated Styling for Better Integration -->
+<style>
+.emissions-dashboard-container {
+    min-height: calc(100vh - 140px);
+    position: relative;
+    background: transparent;
+    padding: 0;
+}
+
+.emissions-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr 420px;
+    gap: 24px;
+    padding: 0;
+    min-height: calc(100vh - 140px);
+}
+
+.hero-emissions-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.total-emissions-hero {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.total-emissions-hero:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border-color: rgba(0, 209, 178, 0.3);
+}
+
+.hero-bg-animation {
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, rgba(0, 209, 178, 0.08), rgba(0, 162, 122, 0.08), rgba(0, 209, 178, 0.08));
+    animation: rotate 25s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.emission-content {
+    position: relative;
+    z-index: 2;
+}
+
+.emission-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.rotating-emission-ring {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: pulseGlow 3s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+@keyframes pulseGlow {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+    }
+    50% { 
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(239, 68, 68, 0.6);
+    }
+}
+
+.rotating-emission-ring::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #ef4444, #f97316, #ef4444);
+    animation: rotate 8s linear infinite;
+    z-index: -1;
+}
+
+.hero-emission-icon {
+    width: 28px;
+    height: 28px;
+    color: white;
+}
+
+.emission-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #ef4444;
+    letter-spacing: 1px;
+}
+
+.status-dot.monitoring {
+    width: 8px;
+    height: 8px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+.emission-value {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--color-primary-text);
+    line-height: 1;
+    margin-bottom: 6px;
+    font-family: 'Inter', monospace;
+}
+
+.value-unit {
+    font-size: 16px;
+    opacity: 0.7;
+    margin-left: 6px;
+}
+
+.emission-label {
+    font-size: 15px;
+    color: var(--color-primary-text);
+    opacity: 0.8;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+.emission-trend {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.trend-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.trend-indicator.positive {
+    color: #ef4444;
+}
+
+.trend-arrow {
+    width: 14px;
+    height: 14px;
+}
+
+.trend-period {
+    font-size: 11px;
+    color: var(--color-primary-text);
+    opacity: 0.5;
+}
+
+.scope-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.scope-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.scope-card:nth-child(1) { animation-delay: 0.1s; }
+.scope-card:nth-child(2) { animation-delay: 0.2s; }
+.scope-card:nth-child(3) { animation-delay: 0.3s; }
+
+.scope-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(0, 209, 178, 0.3);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.scope-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 16px 16px 0 0;
+}
+
+.scope-1-glow { background: linear-gradient(90deg, #f59e0b, #d97706); }
+.scope-2-glow { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+.scope-3-glow { background: linear-gradient(90deg, #8b5cf6, #7c3aed); }
+
+.scope-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.scope-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.scope-1-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.scope-2-icon { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.scope-3-icon { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+
+.scope-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.scope-number {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--color-primary-text);
+    line-height: 1;
+}
+
+.scope-label {
+    font-size: 10px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.scope-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-primary-text);
+    margin-bottom: 4px;
+}
+
+.scope-subtitle {
+    font-size: 12px;
+    color: var(--color-primary-text);
+    opacity: 0.7;
+    margin-bottom: 6px;
+}
+
+.scope-percentage {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary-accent);
+}
+
+.emissions-viz-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chart-container.emissions-distribution {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+    transition: all 0.3s ease;
+}
+
+.chart-container.emissions-distribution:hover {
+    border-color: rgba(0, 209, 178, 0.3);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.chart-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-primary-text);
+    margin-bottom: 4px;
+}
+
+.chart-subtitle {
+    font-size: 13px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+}
+
+.view-selector {
+    display: flex;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    padding: 3px;
+}
+
+.view-btn {
+    padding: 6px 14px;
+    border: none;
+    background: none;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--color-primary-text);
+    opacity: 0.7;
+}
+
+.view-btn.active {
+    background: var(--color-primary-accent);
+    color: white;
+    opacity: 1;
+    box-shadow: 0 2px 8px rgba(0, 209, 178, 0.3);
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 280px;
+}
+
+.chart-center-info {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.center-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-primary-text);
+}
+
+.center-label {
+    font-size: 11px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+}
+
+.trend-analysis-container {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 20px;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+    transition: all 0.3s ease;
+}
+
+.trend-analysis-container:hover {
+    border-color: rgba(0, 209, 178, 0.2);
+}
+
+.trend-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.trend-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-primary-text);
+}
+
+.trend-controls {
+    display: flex;
+    gap: 3px;
+}
+
+.trend-btn {
+    padding: 5px 10px;
+    border: none;
+    background: none;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+}
+
+.trend-btn.active {
+    background: var(--color-primary-accent);
+    color: white;
+    opacity: 1;
+}
+
+.trend-chart-wrapper {
+    height: 120px;
+    position: relative;
+}
+
+.activity-analytics-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.analytics-header {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    padding: 20px;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+    transition: all 0.3s ease;
+}
+
+.analytics-header:hover {
+    border-color: rgba(0, 209, 178, 0.3);
+}
+
+.header-title-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.analytics-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-primary-text);
+}
+
+.analytics-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-primary-accent);
+}
+
+.stat-label {
+    font-size: 10px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.analytics-filters {
+    display: flex;
+    gap: 6px;
+}
+
+.filter-btn {
+    padding: 6px 12px;
+    border: 1px solid rgba(0, 209, 178, 0.2);
+    background: rgba(255, 255, 255, 0.3);
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--color-primary-text);
+}
+
+.filter-btn.active {
+    background: var(--color-primary-accent);
+    color: white;
+    border-color: var(--color-primary-accent);
+    box-shadow: 0 2px 8px rgba(0, 209, 178, 0.3);
+}
+
+.activities-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.geo-distribution {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 20px;
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+    transition: all 0.3s ease;
+}
+
+.geo-distribution:hover {
+    border-color: rgba(0, 209, 178, 0.2);
+}
+
+.geo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.geo-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-primary-text);
+}
+
+.geo-legend {
+    display: flex;
+    gap: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--color-primary-text);
+}
+
+.legend-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.high-emission { background: #ef4444; }
+.medium-emission { background: #f59e0b; }
+.low-emission { background: #10b981; }
+
+.location-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.location-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+}
+
+.location-card:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateX(3px);
+    border-color: rgba(0, 209, 178, 0.3);
+}
+
+.location-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.location-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--color-primary-accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 209, 178, 0.3);
+}
+
+.location-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.location-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary-text);
+}
+
+.location-impact {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 8px;
+}
+
+.location-impact.high {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+.location-impact.medium {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}
+
+.location-emissions {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+}
+
+.location-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-primary-text);
+}
+
+.location-unit {
+    font-size: 11px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+}
+
+/* Activity Card Styles */
+.activity-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease-out both;
+}
+
+.activity-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(0, 209, 178, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.activity-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.activity-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.scope-1-bg { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.scope-2-bg { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.scope-3-bg { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+
+.activity-info {
+    flex-grow: 1;
+}
+
+.activity-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary-text);
+    margin-bottom: 2px;
+}
+
+.activity-category {
+    font-size: 11px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+}
+
+.scope-badge {
+    font-size: 9px;
+    font-weight: 600;
+    padding: 3px 6px;
+    border-radius: 6px;
+    color: white;
+}
+
+.scope-badge.scope-1 { background: #f59e0b; }
+.scope-badge.scope-2 { background: #3b82f6; }
+.scope-badge.scope-3 { background: #8b5cf6; }
+
+.activity-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.emissions-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-primary-text);
+}
+
+.emissions-unit {
+    font-size: 10px;
+    color: var(--color-primary-text);
+    opacity: 0.6;
+    margin-left: 3px;
+}
+
+.activity-meta {
+    display: flex;
+    gap: 12px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    color: var(--color-primary-text);
+    opacity: 0.7;
+}
+
+.activity-progress {
+    margin-top: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .emissions-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .hero-emissions-section {
+        order: 1;
+    }
+    
+    .emissions-viz-section {
+        order: 2;
+    }
+    
+    .activity-analytics-section {
+        order: 3;
+    }
+}
+</style>
